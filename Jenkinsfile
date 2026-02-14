@@ -8,11 +8,6 @@ pipeline {
 
     stages {
 
-        stage('Checkout Code') {
-            steps {
-                git 'https://github.com/Radhay-raman/cicd-staging-demo.git'
-            }
-        }
 
         stage('Build Docker Image') {
             steps {
