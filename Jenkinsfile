@@ -8,29 +8,26 @@ pipeline {
 
     stages {
 
-
         stage('Build Docker Image') {
             steps {
-                script {
-                    docker.build("${IMAGE_NAME}:latest")
-                }
+                bat "docker build -t %IMAGE_NAME%:latest ."
             }
         }
 
         stage('Stop Existing Container') {
             steps {
-                sh "docker stop ${CONTAINER_NAME} || true"
-                sh "docker rm ${CONTAINER_NAME} || true"
+                bat "docker stop %CONTAINER_NAME% || exit 0"
+                bat "docker rm %CONTAINER_NAME% || exit 0"
             }
         }
 
         stage('Deploy to Staging') {
             steps {
-                sh """
-                docker run -d \
-                --name ${CONTAINER_NAME} \
-                -p 5000:5000 \
-                ${IMAGE_NAME}:latest
+                bat """
+                docker run -d ^
+                --name %CONTAINER_NAME% ^
+                -p 5000:5000 ^
+                %IMAGE_NAME%:latest
                 """
             }
         }
